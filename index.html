@@ -1,106 +1,72 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
   <head>
-    <!-- Basic Metadata -->
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#11130f" />
-
-    <!-- Title and Favicon -->
-    <title>Shiva Yadav | Data Scientist Portfolio</title>
-    <link rel="icon" type="image/png" href="/src/assets/favicon.png" />
-
-    <!-- SEO Metadata -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shiva Yadav, data science and ML at IIT Madras</title>
     <meta
       name="description"
-      content="Shiva Yadav | Data Science student at IIT Madras and Python developer. Explore projects in machine learning, data analysis, and thoughtful web development."
-    />
-    <meta
-      name="keywords"
-      content="Shiva Yadav, Shiva Data Scientist, Shiva IIT Madras, Shiva Portfolio, Data Scientist Portfolio, Python Developer, Machine Learning Engineer, SQL, Data Analysis, IIT Madras Student"
+      content="Shiva Yadav is a data science student at IIT Madras who builds machine learning models and full-stack web apps. Case studies, skills, résumé and contact."
     />
     <meta name="author" content="Shiva Yadav" />
+    <meta name="theme-color" content="#f3f4f0" />
+    <meta name="color-scheme" content="light" />
+    <link rel="canonical" href="https://shiva-yadav-ds.vercel.app/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <!-- Open Graph (OG) for Social Media Sharing -->
-    <meta
-      property="og:title"
-      content="Shiva Yadav | Data Scientist & Python Developer"
-    />
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Shiva Yadav" />
+    <meta property="og:title" content="Shiva Yadav, data science and ML at IIT Madras" />
     <meta
       property="og:description"
-      content="Portfolio of Shiva Yadav, a Data Science student at IIT Madras. Explore projects in Machine Learning, Data Analysis, and Full Stack Development."
-    />
-    <meta
-      property="og:image"
-      content="https://shiva-yadav-ds.vercel.app/logo.png"
+      content="Machine learning models, the databases behind them, and the web apps that put them to use. Case studies, skills and résumé."
     />
     <meta property="og:url" content="https://shiva-yadav-ds.vercel.app/" />
-    <meta property="og:type" content="website" />
-
-    <!-- Twitter Card -->
+    <meta property="og:image" content="https://shiva-yadav-ds.vercel.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Shiva Yadav's portfolio: a scatter plot of two classes split by a fitted SVM boundary, beside his name." />
+    <meta property="profile:first_name" content="Shiva" />
+    <meta property="profile:last_name" content="Yadav" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:title"
-      content="Shiva Yadav | Data Scientist Portfolio"
-    />
+    <meta name="twitter:title" content="Shiva Yadav, data science and ML at IIT Madras" />
     <meta
       name="twitter:description"
-      content="Shiva Yadav: IIT Madras Data Science student & Python Developer. Check out my data science projects and skills."
+      content="Machine learning models, the databases behind them, and the web apps that put them to use."
     />
-    <meta
-      name="twitter:image"
-      content="https://shiva-yadav-ds.vercel.app/logo.png"
-    />
+    <meta name="twitter:image" content="https://shiva-yadav-ds.vercel.app/og.png" />
 
-    <!-- JSON-LD Schema -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Shiva Yadav",
+        "@type": "ProfilePage",
         "url": "https://shiva-yadav-ds.vercel.app/",
-        "image": "https://shiva-yadav-ds.vercel.app/logo.png",
-        "jobTitle": "Data Scientist",
-        "affiliation": { "@type": "CollegeOrUniversity", "name": "IIT Madras" },
-        "sameAs": [
-          "https://www.linkedin.com/in/shiva-yadav-4043912b9/",
-          "https://github.com/shiva-yadav-ds"
-        ],
-        "description": "Aspiring Data Scientist and Python Developer studying at IIT Madras, specializing in Machine Learning and Data Analysis."
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Shiva Yadav",
+          "url": "https://shiva-yadav-ds.vercel.app/",
+          "image": "https://shiva-yadav-ds.vercel.app/og.png",
+          "description": "Data science student at IIT Madras building machine learning models and full-stack web applications.",
+          "homeLocation": { "@type": "Place", "name": "Prayagraj, India" },
+          "affiliation": {
+            "@type": "CollegeOrUniversity",
+            "name": "Indian Institute of Technology Madras",
+            "url": "https://study.iitm.ac.in/ds/"
+          },
+          "knowsAbout": ["Data science", "Machine learning", "Python", "Pandas", "NumPy", "scikit-learn", "SQL", "Database management systems", "Flask", "REST APIs", "React", "TypeScript"],
+          "sameAs": [
+            "https://github.com/shiva-yadav-ds",
+            "https://www.linkedin.com/in/shiva-yadav-4043912b9/",
+            "https://www.youtube.com/@noisedecoded",
+            "https://www.instagram.com/shiva.datascience/"
+          ]
+        }
       }
     </script>
 
-    <!-- Robots and Indexing -->
-    <meta name="robots" content="index, follow" />
-    <meta name="googlebot" content="index, follow" />
-
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://shiva-yadav-ds.vercel.app/" />
-
-    <!-- Self-hosted fonts: discovered before the JavaScript application starts. -->
-    <link
-      rel="preload"
-      href="/src/assets/fonts/dm-sans-latin.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/src/assets/fonts/space-grotesk-latin.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/src/assets/fonts/dm-serif-display-italic-latin.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
+    <link rel="preload" href="/src/assets/fonts/mona-sans-sy.woff2" as="font" type="font/woff2" crossorigin />
   </head>
-
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
