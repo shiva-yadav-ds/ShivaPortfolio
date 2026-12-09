@@ -1,24 +1,34 @@
 import React, { useState } from "react";
-import { Reveal, Arrow, Spotlight } from "./UI";
-import { profile } from "../constants/profile";
+import { DownloadIcon, Magnetic, Out } from "./UI";
+import { profile } from "../content";
+import resume from "../assets/Resume.pdf";
+
+const EMAILJS = {
+  service: "service_jpcmyr8",
+  template: "template_gkelals",
+  publicKey: "Y7GaFJP8CSRwkPWcI",
+};
+
 export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState("idle");
-  const [copyStatus, setCopyStatus] = useState("");
+  const [copied, setCopied] = useState("");
+
   async function copyEmail() {
     try {
       await navigator.clipboard.writeText(profile.email);
-      setCopyStatus("Email copied!");
+      setCopied("Email address copied.");
     } catch {
-      setCopyStatus(
-        "Select the email above to copy it, or click it to write to me.",
-      );
+      setCopied("Couldn’t copy automatically. Select the address to copy it.");
     }
+    setTimeout(() => setCopied(""), 4000);
   }
+
   const update = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
     if (status !== "sending") setStatus("idle");
   };
+
   async function submit(e) {
     e.preventDefault();
     if (status === "sending") return;
@@ -26,160 +36,90 @@ export default function Contact() {
     try {
       const { default: emailjs } = await import("@emailjs/browser");
       await emailjs.send(
-        "service_jpcmyr8",
-        "template_gkelals",
+        EMAILJS.service,
+        EMAILJS.template,
         {
           from_name: form.name.trim(),
           from_email: form.email.trim(),
-          to_name: "Shiva Yadav",
+          to_name: profile.name,
           to_email: profile.email,
           message: form.message.trim(),
         },
-        "Y7GaFJP8CSRwkPWcI",
+        EMAILJS.publicKey,
       );
-      setStatus("success");
+      setStatus("sent");
       setForm({ name: "", email: "", message: "" });
-    } catch (error) {
-      // EmailJS returns 412 when its connected mail provider needs to be
-      // re-authorized. Keep the message intact for the email-app fallback.
-      setStatus(error?.status === 412 ? "service-error" : "error");
+    } catch {
+      // The message stays in the form, and the fallback opens it in a mail app.
+      setStatus("failed");
     }
   }
-  const fallbackEmail = `mailto:${profile.email}?subject=${encodeURIComponent(
+
+  const fallback = `mailto:${profile.email}?subject=${encodeURIComponent(
     `Portfolio message from ${form.name.trim() || "a visitor"}`,
   )}&body=${encodeURIComponent(
     `${form.message.trim()}\n\nFrom: ${form.name.trim()}\nEmail: ${form.email.trim()}`,
   )}`;
+
   return (
-    <section id="contact" className="section container contact-section">
-      <Reveal className="contact-copy">
-        <p className="eyebrow">
-          <span>05 /</span> WHAT’S NEXT?
+    <section className="section contact wrap" id="contact" aria-labelledby="contact-title">
+      <div className="contact-main">
+        <h2 id="contact-title" tabIndex={-1}>Get in touch</h2>
+        <p className="section-lede">
+          Email is the quickest way to reach me, whether it’s about an
+          internship, a project or a question about my work.
         </p>
-        <h2>
-          Good things start
-          <br />
-          with a <span className="serif-word">conversation.</span>
-        </h2>
-        <p>
-          Have an interesting problem, an opportunity, or an idea to explore?
-          I’d love to hear about it.
-        </p>
-        <a className="email-link" href={`mailto:${profile.email}`}>
-          {profile.email}
-          <Arrow diagonal />
+        <a className="contact-email" href={`mailto:${profile.email}`}>
+          {/* Allow the address to wrap after the @ rather than mid-word. */}
+          {profile.email.split("@")[0]}@<wbr />
+          {profile.email.split("@")[1]}
         </a>
-        <div className="copy-email-row">
-          <button type="button" className="copy-email" onClick={copyEmail}>
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              aria-hidden="true"
-            >
-              <rect x="8" y="8" width="12" height="12" rx="2" />
-              <path d="M16 8V4H4v12h4" />
-            </svg>
-            Copy email
+        <div className="contact-row">
+          <button type="button" className="chip" onClick={copyEmail}>
+            Copy address
           </button>
-          <span aria-live="polite">{copyStatus}</span>
+          <span className="copy-status" role="status">{copied}</span>
         </div>
-        <div className="contact-socials">
-          <a href={profile.linkedin} target="_blank" rel="noreferrer">
-            LinkedIn <Arrow diagonal />
-          </a>
-          <a href={profile.github} target="_blank" rel="noreferrer">
-            GitHub <Arrow diagonal />
-          </a>
+        <ul className="contact-links">
+          <li><Out className="u-link" href={profile.linkedin}>LinkedIn</Out></li>
+          <li><Out className="u-link" href={profile.github}>GitHub</Out></li>
+          <li>
+            <a className="u-link" href={resume} download="Shiva-Yadav-Resume.pdf">
+              Résumé, PDF <DownloadIcon />
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <form className="contact-form" onSubmit={submit} aria-labelledby="form-title">
+        <h3 id="form-title">Or send a message</h3>
+        <div className="field">
+          <label htmlFor="cf-name">Name</label>
+          <input id="cf-name" name="name" autoComplete="name" value={form.name} onChange={update} maxLength={100} required pattern=".*\S.*" disabled={status === "sending"} />
         </div>
-        <div className="contact-note">
-          <span className="tiny-dot" /> Let’s make something meaningful.
+        <div className="field">
+          <label htmlFor="cf-email">Email</label>
+          <input id="cf-email" name="email" type="email" autoComplete="email" value={form.email} onChange={update} maxLength={254} required disabled={status === "sending"} />
         </div>
-      </Reveal>
-      <Reveal delay={0.1}>
-        <Spotlight className="contact-card">
-          <form onSubmit={submit}>
-            <div className="form-heading">
-              <h3>Say hello.</h3>
-              <span>↗</span>
-            </div>
-            <label>
-              Your name
-              <input
-                name="name"
-                autoComplete="name"
-                value={form.name}
-                onChange={update}
-                placeholder="How should I call you?"
-                maxLength={100}
-                required
-                pattern=".*\S.*"
-                disabled={status === "sending"}
-              />
-            </label>
-            <label>
-              Email address
-              <input
-                name="email"
-                type="email"
-                autoComplete="email"
-                value={form.email}
-                onChange={update}
-                placeholder="you@example.com"
-                maxLength={254}
-                required
-                disabled={status === "sending"}
-              />
-            </label>
-            <label>
-              What’s on your mind?
-              <textarea
-                name="message"
-                value={form.message}
-                onChange={update}
-                placeholder="Tell me a little about your idea…"
-                rows={4}
-                minLength={10}
-                maxLength={5000}
-                required
-                disabled={status === "sending"}
-              />
-            </label>
-            <button
-              className="button button-primary"
-              type="submit"
-              disabled={status === "sending"}
-            >
-              {status === "sending" ? "Sending…" : "Send message"}
-              <Arrow diagonal />
-            </button>
-            <div
-              className={`form-status ${status}`}
-              role="status"
-              aria-live="polite"
-            >
-              {status === "success" ? (
-                "Thanks for reaching out! Your message has been sent."
-              ) : status === "service-error" || status === "error" ? (
-                <div className="form-fallback">
-                  <span>
-                    The online form is temporarily unavailable. Your message is
-                    still here.
-                  </span>
-                  <a className="fallback-link" href={fallbackEmail}>
-                    Open it in your email app <Arrow diagonal />
-                  </a>
-                </div>
-              ) : (
-                "Your message goes straight to my inbox."
-              )}
-            </div>
-          </form>
-        </Spotlight>
-      </Reveal>
+        <div className="field">
+          <label htmlFor="cf-message">Message</label>
+          <textarea id="cf-message" name="message" rows={5} value={form.message} onChange={update} minLength={10} maxLength={5000} required disabled={status === "sending"} />
+        </div>
+        <div className="form-foot">
+          <Magnetic as="button" type="submit" className="btn btn-primary" disabled={status === "sending"}>
+            {status === "sending" ? "Sending…" : "Send message"}
+          </Magnetic>
+          <div className={`form-status is-${status}`} role="status">
+            {status === "sent" && "Message sent. Thank you."}
+            {status === "failed" && (
+              <>
+                The form couldn’t send this message. Your text is still here.{" "}
+                <a className="u-link" href={fallback}>Send it from your email app</a>.
+              </>
+            )}
+          </div>
+        </div>
+      </form>
     </section>
   );
 }

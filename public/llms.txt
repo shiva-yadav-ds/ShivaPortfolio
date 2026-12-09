@@ -1,0 +1,23 @@
+# Shiva Yadav
+
+> Data science student at IIT Madras (BS in Data Science and Applications, since January 2025) who builds machine learning models and full-stack web applications. Looking for internships in AI/ML, data science and full-stack engineering. Based in Prayagraj, India.
+
+- Email: yaduvanshishubha678@gmail.com
+- GitHub: https://github.com/shiva-yadav-ds
+- LinkedIn: https://www.linkedin.com/in/shiva-yadav-4043912b9/
+- Résumé (PDF): linked from https://shiva-yadav-ds.vercel.app/
+
+## Experience
+
+- AI Intern, Edunet Foundation (remote), January to March 2025: built a Python ML application predicting heart disease, diabetes and Parkinson's risk, with Streamlit interfaces, deployed on Streamlit Community Cloud.
+
+## Projects
+
+- [IITM Scholar Hub](https://iitm-scholar-hub.vercel.app/): React and TypeScript toolkit for IITM BS students with grade, CGPA and end-term target calculators and week-wise previous-year questions.
+- [Examination Management Portal](https://github.com/shiva-yadav-ds/Examination-Management-Portal-EMP-): Flask, SQLAlchemy and SQLite portal for viva exams with role-based access, transactional seat booking and rubric grading; 8 workflow tests.
+- [AI Clinical Suite](https://clinical-ai-diagnostic-suite.streamlit.app/): scikit-learn linear SVMs with training-only StandardScaler, served in Streamlit. Educational, not a medical device. Source: https://github.com/shiva-yadav-ds/Prediction-of-Disease-Outbreaks
+- [PDSA OPPE Lab](https://iitm-pdsa-oppe.vercel.app): 54 data-structures practice problems with an automated judge for Python.
+
+## Skills
+
+Python, Pandas, NumPy, scikit-learn, SQL, DBMS, Flask, REST APIs, SQLAlchemy, React, TypeScript, Git and GitHub.

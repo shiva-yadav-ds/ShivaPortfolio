@@ -1,76 +1,60 @@
 import React from "react";
-import { Reveal, SectionTitle, Spotlight, Arrow } from "./UI";
-const capabilities = [
-  [
-    "01",
-    "Uncover the story.",
-    "Data analysis",
-    "Making sense of complex datasets with Python, Pandas, and a healthy dose of curiosity.",
-    "↗",
-  ],
-  [
-    "02",
-    "Model the possibilities.",
-    "Machine learning",
-    "Exploring patterns, testing hypotheses, and turning data into predictive models.",
-    "⌘",
-  ],
-  [
-    "03",
-    "Bring it to life.",
-    "Full-stack development",
-    "Building intuitive web experiences that make useful ideas accessible to people.",
-    "</>",
-  ],
-];
+import { SectionHead } from "./UI";
+import { timeline } from "../content";
+
 export default function About() {
   return (
-    <section id="about" className="section container">
-      <SectionTitle
-        number="01"
-        label="A LITTLE ABOUT ME"
-        title="Curiosity is the start."
-        accent="Building is the next step."
-      />
-      <div className="about-story">
-        <Reveal className="about-marker">
-          <span>SY.</span>
-          <p>
-            ANALYTICAL MIND.
-            <br />
-            CREATIVE APPROACH.
-          </p>
-        </Reveal>
-        <Reveal className="about-copy">
-          <p>
-            I’m Shiva, a <em>data science student at IIT Madras</em> and a
-            Python developer who enjoys finding clarity in complexity.
+    <section className="section about wrap" id="about" aria-labelledby="about-title">
+      <SectionHead id="about-title" title="About" />
+      <div className="about-grid">
+        <div className="about-prose">
+          <p className="about-lead">
+            I’m Shiva, a student in IIT Madras’s BS in Data Science and
+            Applications. I like problems where the data question and the
+            engineering question turn out to be the same problem.
           </p>
           <p>
-            My work sits at the intersection of data, machine learning, and the
-            web. From exploring a dataset to shipping an interactive
-            application, I like taking an idea all the way to something people
-            can use.
+            A model is only useful once someone can reach it, and a web app is
+            only trustworthy when its rules still hold when two people click at
+            the same moment. My projects tend to sit on that line: a classifier
+            with a form a person can fill in, an exam portal whose bookings
+            survive a race.
           </p>
-          <a className="text-link" href="#work">
-            Get to know my journey <Arrow diagonal />
-          </a>
-        </Reveal>
-      </div>
-      <div className="capability-grid">
-        {capabilities.map(([n, title, tag, desc, icon], i) => (
-          <Reveal key={n} delay={i * 0.08}>
-            <Spotlight className="capability-card">
-              <div className="card-top">
-                <span>{n}</span>
-                <span className="capability-icon">{icon}</span>
-              </div>
-              <p className="eyebrow">{tag}</p>
-              <h3>{title}</h3>
-              <p>{desc}</p>
-            </Spotlight>
-          </Reveal>
-        ))}
+          <p>
+            A lot of what I’ve built is for other students in my programme:
+            Scholar Hub, a practice lab for the data structures exam, and
+            week-wise question banks for six courses.
+          </p>
+          <p>
+            I’m looking for an internship in machine learning, data science or
+            full-stack engineering, where I can learn from people who ship and
+            maintain real systems.
+          </p>
+        </div>
+
+        <div className="journey">
+          <h3>Education and experience</h3>
+          <ol className="timeline">
+            {timeline.map((item) => (
+              <li key={item.title}>
+                <p className="tl-when">{item.when || " "}</p>
+                <div className="tl-body">
+                  <h4>{item.title}</h4>
+                  <p className="tl-org">
+                    {item.org}
+                    <span className="tl-kind">{item.kind}</span>
+                  </p>
+                  {item.text && <p className="tl-text">{item.text}</p>}
+                  {item.link && (
+                    <a className="u-link tl-link" href={item.link}>
+                      Read the case study
+                    </a>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );

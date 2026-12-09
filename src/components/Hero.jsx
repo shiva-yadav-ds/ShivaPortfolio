@@ -1,64 +1,60 @@
 import React from "react";
-import DataLab from "./DataLab";
-import { Arrow, Reveal } from "./UI";
+import MarginFigure from "./MarginFigure";
+import { DownloadIcon, Magnetic, Out } from "./UI";
+import { profile } from "../content";
 import resume from "../assets/Resume.pdf";
 
 export default function Hero() {
   return (
-    <section id="home" className="hero container">
+    <section className="hero wrap" id="top" aria-labelledby="hero-title">
       <div className="hero-copy">
-        <Reveal eager>
-          <p className="availability">
-            <span className="tiny-dot" /> DATA SCIENCE STUDENT AT IIT MADRAS
-          </p>
-          <p className="hero-hello">
-            Hey, I’m Shiva Yadav <span>✳</span>
-          </p>
-          <h1>
-            <span className="hero-line">Turning data</span>
-            <span className="hero-line">
-              into <span className="serif-word">meaning.</span>
-            </span>
-            <span className="hero-line">
-              Ideas into <span className="outline-word">impact.</span>
-            </span>
-          </h1>
-          <p className="hero-description">
-            Data science student at IIT Madras.
-            <br />I connect analytical thinking with thoughtful engineering to
-            build things that make a difference.
-          </p>
-          <div className="hero-actions">
-            <a href="#projects" className="button button-primary">
-              Explore my work <Arrow diagonal />
+        <h1 id="hero-title">
+          Shiva <span>Yadav</span>
+        </h1>
+        <p className="hero-lede">
+          I’m a data science student at IIT Madras. I train machine learning
+          models, design the databases behind applications, and build the web
+          apps that put both to use.
+        </p>
+        <p className="hero-status">
+          <span className="status-dot" aria-hidden="true" />
+          Looking for internships in AI/ML, data science and full-stack
+          engineering. Based in {profile.location}.
+        </p>
+        <div className="hero-actions">
+          <Magnetic href="#work" className="btn btn-primary">
+            See my work
+          </Magnetic>
+          <Magnetic href={resume} className="btn" download="Shiva-Yadav-Resume.pdf">
+            Download résumé <DownloadIcon />
+          </Magnetic>
+        </div>
+        <ul className="hero-links" aria-label="Contact and profiles">
+          <li>
+            <a className="u-link" href={`mailto:${profile.email}`}>
+              {profile.email}
             </a>
-            <a
-              href={resume}
-              className="button button-quiet"
-              download="Shiva-Yadav-Resume.pdf"
-            >
-              Download résumé <span aria-hidden="true">↓</span>
-            </a>
+          </li>
+          <li>
+            <Out className="u-link" href={profile.github}>GitHub</Out>
+          </li>
+          <li>
+            <Out className="u-link" href={profile.linkedin}>LinkedIn</Out>
+          </li>
+        </ul>
+        <dl className="hero-facts">
+          <div>
+            <dt>Studying</dt>
+            <dd>BS in Data Science and Applications, IIT Madras, since January 2025</dd>
           </div>
-          <div className="hero-specialties">
-            <span>DATA SCIENCE</span>
-            <i />
-            <span>MACHINE LEARNING</span>
-            <i />
-            <span>WEB DEVELOPMENT</span>
+          <div>
+            <dt>Most recently</dt>
+            <dd>AI Intern, Edunet Foundation, January to March 2025</dd>
           </div>
-        </Reveal>
+        </dl>
       </div>
-      <Reveal className="hero-visual" eager>
-        <DataLab />
-      </Reveal>
-      <div className="hero-bottom">
-        <a href="#about">
-          <span className="scroll-icon">↓</span> SCROLL TO EXPLORE
-        </a>
-        <span>
-          BASED IN INDIA <span className="lime">↗</span> BUILDING FOR EVERYWHERE
-        </span>
+      <div className="hero-figure">
+        <MarginFigure />
       </div>
     </section>
   );

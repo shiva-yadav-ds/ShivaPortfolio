@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shiva-yadav-ds.vercel.app/sitemap.xml

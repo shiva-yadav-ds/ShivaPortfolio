@@ -1,173 +1,80 @@
 import React, { useEffect, useRef } from "react";
-import { useMotionPreference as useReducedMotion } from "../hooks/useMotionPreference";
+import { useMotionPreference } from "../hooks/useMotionPreference";
 
-export function Arrow({ diagonal = false, ...props }) {
+/** Small arrow that marks a link leaving this site. */
+export function ExternalIcon() {
   return (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      aria-hidden="true"
-      {...props}
-    >
-      {diagonal ? (
-        <path d="M5 19 19 5M5 5h14v14" />
-      ) : (
-        <path d="M4 12h15m-6-6 6 6-6 6" />
-      )}
+    <svg className="ext" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true">
+      <path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
     </svg>
   );
 }
-let revealObserver;
-function getRevealObserver() {
-  if (!revealObserver) {
-    revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach(({ target, isIntersecting }) => {
-          if (isIntersecting) {
-            target.classList.add("revealed");
-            revealObserver.unobserve(target);
-          }
-        });
-      },
-      { rootMargin: "0px 0px -24px 0px", threshold: 0.05 },
-    );
-  }
-  return revealObserver;
-}
-export function Reveal({
-  children,
-  className = "",
-  delay = 0,
-  eager = false,
-  ...props
-}) {
-  const ref = useRef(null);
-  const reduced = useReducedMotion();
-  useEffect(() => {
-    const node = ref.current;
-    if (eager || reduced || !("IntersectionObserver" in window)) {
-      node.classList.add("revealed");
-      return;
-    }
-    const observer = getRevealObserver();
-    observer.observe(node);
-    return () => observer.unobserve(node);
-  }, [eager, reduced]);
+
+export function DownloadIcon() {
   return (
-    <div
-      ref={ref}
-      className={`${className} reveal${eager || reduced ? " revealed" : ""}`}
-      style={{ "--reveal-delay": `${delay}s` }}
-      {...props}
-    >
-      {children}
-    </div>
+    <svg className="ext" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+      <path d="M6 1.5v7M2.8 5.5 6 8.7l3.2-3.2M2 10.5h8" fill="none" stroke="currentColor" strokeWidth="1.4" />
+    </svg>
   );
 }
-export function ScrollProgress() {
+
+/** Link to another site: new tab, with the destination announced. */
+export function Out({ href, children, className = "", ...props }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={className} {...props}>
+      {children}
+      <ExternalIcon />
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  );
+}
+
+/**
+ * Primary actions lean a few pixels toward a fine pointer. The pull is small
+ * enough that the hit area never moves away from the cursor.
+ */
+export function Magnetic({ as: Tag = "a", className = "", children, ...props }) {
   const ref = useRef(null);
+  const reduced = useMotionPreference();
   useEffect(() => {
+    const el = ref.current;
+    if (!el || reduced || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     let frame = 0;
-    const update = () => {
-      frame = 0;
-      const height = document.documentElement.scrollHeight - window.innerHeight;
-      ref.current.style.transform = `scaleX(${height > 0 ? Math.min(1, window.scrollY / height) : 0})`;
+    const move = (e) => {
+      const r = el.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width / 2)) / r.width;
+      const dy = (e.clientY - (r.top + r.height / 2)) / r.height;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        el.style.setProperty("--mx", `${(dx * 6).toFixed(2)}px`);
+        el.style.setProperty("--my", `${(dy * 5).toFixed(2)}px`);
+      });
     };
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(update);
+    const leave = () => {
+      cancelAnimationFrame(frame);
+      el.style.removeProperty("--mx");
+      el.style.removeProperty("--my");
     };
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    const observer = new ResizeObserver(schedule);
-    observer.observe(document.body);
-    update();
+    el.addEventListener("pointermove", move);
+    el.addEventListener("pointerleave", leave);
     return () => {
       cancelAnimationFrame(frame);
-      observer.disconnect();
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-    };
-  }, []);
-  return (
-    <div
-      ref={ref}
-      className="scroll-progress"
-      style={{ transform: "scaleX(0)" }}
-      aria-hidden="true"
-    />
-  );
-}
-export function SectionTitle({ number, label, title, accent, children }) {
-  return (
-    <Reveal className="section-heading">
-      <p className="eyebrow">
-        <span>{number} /</span> {label}
-      </p>
-      <div className="heading-row">
-        <h2>
-          {title}
-          <br />
-          <span className="muted">{accent}</span>
-        </h2>
-        {children && <p className="section-intro">{children}</p>}
-      </div>
-    </Reveal>
-  );
-}
-export function Spotlight({ children, className = "", ...props }) {
-  const ref = useRef(null);
-  const move = (e) => {
-    if (e.pointerType === "touch") return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    ref.current.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
-    ref.current.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
-  };
-  return (
-    <div
-      ref={ref}
-      onPointerMove={move}
-      className={`spotlight ${className}`}
-      {...props}
-    >
-      {children}
-    </div>
-  );
-}
-export function Cursor() {
-  const ref = useRef(null);
-  const reduced = useReducedMotion();
-  useEffect(() => {
-    if (reduced || !matchMedia("(pointer: fine)").matches) return;
-    const cursor = ref.current;
-    const move = (e) => {
-      cursor.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
-      cursor.classList.add("visible");
-      cursor.classList.toggle(
-        "interactive",
-        Boolean(e.target.closest("a, button, input, textarea")),
-      );
-      const label = e.target.closest("[data-cursor]")?.dataset.cursor;
-      cursor.classList.toggle("has-label", Boolean(label));
-      cursor.querySelector("b").textContent = label || "";
-    };
-    const hide = () => cursor.classList.remove("visible");
-    window.addEventListener("pointermove", move, { passive: true });
-    document.addEventListener("pointerleave", hide);
-    window.addEventListener("blur", hide);
-    return () => {
-      window.removeEventListener("pointermove", move);
-      document.removeEventListener("pointerleave", hide);
-      window.removeEventListener("blur", hide);
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerleave", leave);
     };
   }, [reduced]);
   return (
-    <div className="cursor" ref={ref} aria-hidden="true">
-      <span />
-      <b />
-    </div>
+    <Tag ref={ref} className={`magnetic ${className}`} {...props}>
+      {children}
+    </Tag>
+  );
+}
+
+export function SectionHead({ id, title, children }) {
+  return (
+    <header className="section-head">
+      <h2 id={id} tabIndex={-1}>{title}</h2>
+      {children && <p className="section-lede">{children}</p>}
+    </header>
   );
 }
